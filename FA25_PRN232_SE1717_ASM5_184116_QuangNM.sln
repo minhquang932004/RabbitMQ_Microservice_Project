@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36603.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElectricVehicleM.BusinessObject.Shared.Model.QuangNM", "ElectricVehicleM.BusinessObject.Shared.Model.QuangNM\ElectricVehicleM.BusinessObject.Shared.Model.QuangNM.csproj", "{BE8D398E-5C42-4BE6-93E1-F35142F2CAF4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElectricVehicleM.PromotionQuangNms.Microservices.QuangNM", "ElectricVehicleM.PromotionQuangNms.Microservices.QuangNM\ElectricVehicleM.PromotionQuangNms.Microservices.QuangNM.csproj", "{57D03BF7-5A8E-46A0-B7E7-68CEBCD13352}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElectricVehicleM.PromotionUsageQuangNms.Microservices.QuangNM", "ElectricVehicleM.PromotionUsageQuangNms.Microservices.QuangNM\ElectricVehicleM.PromotionUsageQuangNms.Microservices.QuangNM.csproj", "{B4BDEABA-1985-46D3-A292-BDB89CC0C1BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElectricVehicleM.OcelotAPIGateway.QuangNM", "ElectricVehicleM.OcelotAPIGateway.QuangNM\ElectricVehicleM.OcelotAPIGateway.QuangNM.csproj", "{EC32F7FB-4E5D-4621-BB30-5F5E255BB7C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElectricVehicleM.Responses.Microservices.QuangNM", "ElectricVehicleM.Responses.Microservices.QuangNM\ElectricVehicleM.Responses.Microservices.QuangNM.csproj", "{85B5BC96-63BD-4609-B187-9DF128DF267F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BE8D398E-5C42-4BE6-93E1-F35142F2CAF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE8D398E-5C42-4BE6-93E1-F35142F2CAF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE8D398E-5C42-4BE6-93E1-F35142F2CAF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE8D398E-5C42-4BE6-93E1-F35142F2CAF4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{57D03BF7-5A8E-46A0-B7E7-68CEBCD13352}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57D03BF7-5A8E-46A0-B7E7-68CEBCD13352}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57D03BF7-5A8E-46A0-B7E7-68CEBCD13352}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57D03BF7-5A8E-46A0-B7E7-68CEBCD13352}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4BDEABA-1985-46D3-A292-BDB89CC0C1BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4BDEABA-1985-46D3-A292-BDB89CC0C1BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4BDEABA-1985-46D3-A292-BDB89CC0C1BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4BDEABA-1985-46D3-A292-BDB89CC0C1BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC32F7FB-4E5D-4621-BB30-5F5E255BB7C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC32F7FB-4E5D-4621-BB30-5F5E255BB7C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC32F7FB-4E5D-4621-BB30-5F5E255BB7C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC32F7FB-4E5D-4621-BB30-5F5E255BB7C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{85B5BC96-63BD-4609-B187-9DF128DF267F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{85B5BC96-63BD-4609-B187-9DF128DF267F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{85B5BC96-63BD-4609-B187-9DF128DF267F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{85B5BC96-63BD-4609-B187-9DF128DF267F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B563978A-48E0-46A0-BF40-096CDACB51B3}
+	EndGlobalSection
+EndGlobal
