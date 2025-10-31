@@ -2,8 +2,9 @@
 
 ## Overview
 
-This solution demonstrates a microservices architecture using .NET 8, MassTransit, RabbitMQ, and Ocelot API Gateway. It consists of three microservices and one API gateway, communicating via HTTP and RabbitMQ queues.
+This solution demonstrates a microservices architecture using .NET 8, MassTransit, RabbitMQ, Ocelot API Gateway and MAUI application for testing. It consists of three microservices and one API gateway, communicating via HTTP and RabbitMQ queues.
 
+- `ElectricVehicleM.MauiBlazorApp.QuangNM` 
 - `ElectricVehicleM.PromotionQuangNms.Microservices.QuangNM` (Port 7100)
 - `ElectricVehicleM.PromotionUsageQuangNms.Microservices.QuangNM` (Port 7159)
 - `ElectricVehicleM.Responses.Microservices.QuangNM` (Port 7275)
@@ -19,6 +20,7 @@ Message broker: RabbitMQ (localhost)
 4. The 2nd microservice `PromotionUsageQuangNms` consumes the message from `promotionQueue`, processes it, and publishes a `PromotionResponse` message to `promotionResponseQueue`.
 5. The 3rd microservice `Responses` consumes messages from `promotionResponseQueue` and stores them in an in-memory dictionary for retrieval via HTTP.
 6. Client polls the result via Ocelot (`/gateway/PromotionResponses/{promotionId}`), which forwards to the `Responses` microservice.
+7. Maui app can be used to test the end-to-end flow.
 
 ## RabbitMQ access
 
@@ -65,6 +67,7 @@ Message broker: RabbitMQ (localhost)
 Notes:
 - Ensure ports match the actual ports used by each microservice.
 - For local dev with self-signed certs, either trust the dev certificate or switch `DownstreamScheme` to `http` and run downstream services on HTTP.
+- Somehow my Maui project cannot use packages for IOS and MacCatalyst, therefore Maui app only targets Android and Windows.
 
 ### Shared message contract
 
@@ -146,6 +149,8 @@ Replace `<gateway-port>` with your Ocelot port (e.g., `7221`).
 - `ElectricVehicleM.PromotionUsageQuangNms.Microservices.QuangNM` — Consumes `promotionQueue`, publishes `promotionResponseQueue`
 - `ElectricVehicleM.Responses.Microservices.QuangNM` — Consumes `promotionResponseQueue`, exposes HTTP GET
 - `ElectricVehicleM.OcelotAPIGateway.QuangNM` — API Gateway
+- `ElectricVehicleM.MauiBlazorApp.QuangNM` — MAUI app for testing
+
 
 ## License
 

@@ -1,0 +1,103 @@
+﻿.MauiBlazorApp.QuangNM/Components/Pages/Home.razor
+@page "/"
+@using System.Net.Http.Json
+@using Microsoft.AspNetCore.Components.Forms
+
+<h3>Submit Promotion</h3>
+
+<EditForm Model="@model" OnValidSubmit="@SubmitAsync">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div style="margin:6px 0">
+        <label>Promotion ID</label><br />
+        <InputNumber @bind-Value="model.promotionQuangNmid" />
+    </div>
+
+    <div style="margin:6px 0">
+        <label>Title</label><br />
+        <InputText @bind-Value="model.title" />
+    </div>
+
+    <div style="margin:6px 0">
+        <label>Is Active</label>
+        <InputCheckbox @bind-Value="model.isActive" />
+    </div>
+
+    <div style="margin:6px 0">
+        <label>Usage ID</label><br />
+        <InputNumber @bind-Value="model.usageQuangNmid" />
+    </div>
+
+    <button type="submit">Submit</button>
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(Message))
+{
+    <p>@Message</p>
+}
+
+@if (!string.IsNullOrWhiteSpace(ResponseBody))
+{
+    <pre style="white-space:pre-wrap">@ResponseBody</pre>
+}
+
+@code {
+    private PromotionRequest model = new()
+    {
+        promotionQuangNmid = 24,
+        title = "Lock",
+        isActive = true,
+        usageQuangNmid = 1
+    };
+
+    private string? Message;
+    private string? ResponseBody;
+
+    private async Task SubmitAsync()
+    {
+        try
+        {
+            var baseUrl = GetGatewayBaseUrl();
+            var url = $"{baseUrl}/gateway/Promotion";
+
+#if ANDROID
+            // Dev-only: trust local dev cert on Android emulator
+            var handler = new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
+            };
+            using var http = new HttpClient(handler);
+#else
+            using var http = new HttpClient();
+#endif
+            var response = await http.PostAsJsonAsync(url, model);
+            ResponseBody = await response.Content.ReadAsStringAsync();
+            Message = response.IsSuccessStatusCode
+                ? "Submitted to Ocelot Gateway successfully."
+                : $"Gateway call failed: {(int)response.StatusCode} {response.ReasonPhrase}";
+        }
+        catch (Exception ex)
+        {
+            Message = $"Error: {ex.Message}";
+        }
+    }
+
+    private static string GetGatewayBaseUrl()
+    {
+#if ANDROID
+        //Android emulator loopback to host machine
+        return "https://10.0.2.2:7221";
+#else
+        return "https://localhost:7221";
+#endif
+    }
+
+    private sealed class PromotionRequest
+    {
+        public int promotionQuangNmid { get; set; }
+        public string? title { get; set; }
+        public bool isActive { get; set; }
+        public int usageQuangNmid { get; set; }
+    }
+}
